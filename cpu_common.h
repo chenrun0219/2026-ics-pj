@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 
-#define MEM_SIZE 8192
+#define MEM_SIZE 8192  // = 1024 * 8 = 2^10 * 2^3
 
 enum { AOK = 1, HLT, ADR, INS };
 enum { RAX, RCX, RDX, RBX, RSP, RBP, RSI, RDI,
