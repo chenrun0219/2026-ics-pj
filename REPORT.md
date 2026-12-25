@@ -44,7 +44,15 @@
 - 每次主循环处理一条指令。对于直接传送，执行阶段准备好要写入寄存器的数据。对于内存传送，执行阶段先算地址，访存阶段才会读写数据。
 - 主循环在取指后和写回后分别检查状态，决定后续哪些操作可以执行。
 
+<div style="max-width: 93mm; margin: 0 auto; break-inside: avoid;">
+
 ```mermaid
+---
+config:
+  flowchart:
+    rankSpacing: 15
+    padding: 5
+---
 flowchart TD
     A["加载程序，初始化 CPU"] --> B["1 取指 fetch"]
     B --> C{"取指后状态为 AOK？"}
@@ -60,6 +68,8 @@ flowchart TD
     H -->|数据访存越界| K
     K --> L["结束执行"]
 ```
+
+</div>
 
 ### Stage 1 取指 `fetch()`
 
