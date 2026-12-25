@@ -1,6 +1,6 @@
 #include "cpu_common.h"
 
-/* 寄存器字节的高、低四位分别是 rA、rB。F 表示该位置没有寄存器。 */
+/* 寄存器字节的高、低四位分别是 rA、rB。F/rnone 表示该位置没有寄存器。 */
 static int valid_regs(const CPU *cpu)
 {
     int a = cpu->rA, b = cpu->rB;
@@ -16,15 +16,15 @@ static int valid_regs(const CPU *cpu)
     }
 }
 
-/* 每个阶段通过 CPU 结构体中的暂存值传递数据。请补全以下六个阶段。 */
+/* 每个阶段通过 CPU 结构体中的暂存值传递数据。 */
 
-// Stage1 取指：用 pos 逐段读完指令。valP 是顺序后继地址，call 也用它作返回地址。
+// Stage1 取指：用 pos/pc 逐段读完指令。valP 是顺序后继地址， 也可作为call的返回地址。
 void fetch(CPU *cpu)
 {
     uint64_t pos = cpu->pc;
     uint64_t first = read_mem(cpu, pos++, 1);
     if (cpu->stat != AOK)
-        return; /* 越界读会返回 0，不能误判为 halt。 */
+        return;
 
     int op = cpu->icode = (int)(first >> 4);
     cpu->ifun = (int)(first & 0xF);
@@ -116,7 +116,7 @@ void decode(CPU *cpu)
     cpu->valB = srcB == RNONE ? 0 : cpu->reg[srcB];
 }
 
-// OPq 使用无符号运算保证 64 位回绕，再根据符号位判断有符号溢出。
+// OPq 使用无符号运算保证 64 位回绕，再根据符号位判断是否有符号溢出。
 static void execute_alu(CPU *cpu)
 {
     uint64_t a = cpu->valA, b = cpu->valB;
