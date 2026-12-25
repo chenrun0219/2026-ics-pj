@@ -1,3 +1,5 @@
+<div style="line-height: 1.55;">
+
 # Y86-64 模拟 CPU 实验报告
 
 **陈润　计算机系统基础课程项目**
@@ -27,11 +29,15 @@
 
 | 类别 | 主操作码 | 指令 | 主要作用 |
 | --- | --- | --- | --- |
-| 数据传送 | 2、3、4、5 | `rrmovq/cmovXX`、`irmovq`、`rmmovq`、`mrmovq` | 在寄存器和内存间传送数据，或装入立即数 |
-| 算术逻辑 | 6 | `addq`、`subq`、`andq`、`xorq` | 计算结果并更新条件码 |
-| 控制转移 | 7、8、9 | `jXX`、`call`、`ret` | 确定下一条指令的地址，调用或返回时还要访问栈 |
-| 栈操作 | A、B | `pushq`、`popq` | 读写栈顶并更新栈指针 |
-| 系统控制 | 0、1 | `halt`、`nop` | 正常停机或顺序前进一个字节 |
+| <span style="white-space: nowrap;">数据传送</span> | 2、3、4、5 | `rrmovq/cmovXX`、`irmovq`、`rmmovq`、`mrmovq` | 在寄存器和内存间传送数据，或装入立即数 |
+| <span style="white-space: nowrap;">算术逻辑</span> | 6 | `addq`、`subq`、`andq`、`xorq` | 计算结果并更新条件码 |
+| <span style="white-space: nowrap;">控制转移</span> | 7、8、9 | `jXX`、`call`、`ret` | 确定下一条指令的地址，调用或返回时还要访问栈 |
+| <span style="white-space: nowrap;">栈操作</span> | A、B | `pushq`、`popq` | 读写栈顶并更新栈指针 |
+| <span style="white-space: nowrap;">系统控制</span> | 0、1 | `halt`、`nop` | 正常停机或顺序前进一个字节 |
+
+</div>
+
+<div style="break-before: page; line-height: 1.5;">
 
 ### CPU 状态与数据传递
 
@@ -44,7 +50,7 @@
 - 每次主循环处理一条指令。对于直接传送，执行阶段准备好要写入寄存器的数据。对于内存传送，执行阶段先算地址，访存阶段才会读写数据。
 - 主循环在取指后和写回后分别检查状态，决定后续哪些操作可以执行。
 
-<div style="max-width: 93mm; margin: 0 auto; break-inside: avoid;">
+<div style="max-width: 86mm; margin: 0 auto; break-inside: avoid;">
 
 ```mermaid
 ---
@@ -70,6 +76,12 @@ flowchart TD
 ```
 
 </div>
+
+</div>
+
+<div style="break-before: page; line-height: 1.4;">
+
+<div style="zoom: 0.87;">
 
 ### Stage 1 取指 `fetch()`
 
@@ -114,6 +126,12 @@ flowchart TD
 
 条件传送和跳转调用 `check_cond()`，将判断结果保存到 `cnd`。两者使用相同的条件码，区别在于条件传送用它决定是否写回，而跳转用它决定下一条指令的地址。
 
+</div>
+
+</div>
+
+<div style="break-before: page; line-height: 1.5;">
+
 ### Stage 4 访存 `memory_stage()`
 
 **分别确定访问地址和读写内容。** 每条指令开始访存时先将 `valM` 清零。需要访问数据内存时，通过 `read_mem()` 和 `write_mem()` 读写 8 字节。其他指令在本阶段不改变内存。
@@ -152,6 +170,10 @@ flowchart TD
 
 主循环仅在写回后状态仍为 `AOK` 时调用本函数。取指遇到 `halt`、非法编码或地址越界时直接记录最终状态。若数据访存越界，按本项目约定仍执行写回，再停止更新 PC。
 
+</div>
+
+<div style="break-before: page; line-height: 1.44;">
+
 ## 三、最终结果测试
 
 ### 自动化测试
@@ -162,11 +184,14 @@ flowchart TD
 make clean
 make test
 ```
-**21个测试用例全部通过**
 
-```text
-![test](image.png)
-```
+**21 个测试用例全部通过**
+
+<div style="max-width: 159mm; margin: 0 auto; break-inside: avoid;">
+
+![自动化测试结果](test.png)
+
+</div>
 
 ## 心得感想
 
@@ -180,4 +205,6 @@ make test
 通过这次实验让我对一条指令在 CPU 中的执行过程有了更具体的认识。以数据传送为例，译码读出的基址、执行算出的有效地址和访存读出的数据各有用途。
 对上课时模糊而过的知识点，比如寄存器的具体作用，汇编代码如何读等等有了更深一层的理解。
 
-**最后：**课程lab独具特色，而且验收和校对也是一个比较大的工作量。这里非常感谢TA的付出！也感谢金老师对我们的认真授课与指导，尤其是金老师在我们汇报时指出了很多的不足，这些让我万分受益。
+**最后：** 课程lab独具特色，而且验收和校对也是一个很大的工作量。这里非常感谢TA的付出！也感谢金老师对我们的认真授课与指导，尤其是金老师在我们汇报时指出了很多的不足，这些让我万分受益。
+
+</div>
